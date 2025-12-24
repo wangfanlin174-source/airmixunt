@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: focusflow-server
+    env: node
+    rootDir: server
+    buildCommand: npm install
+    startCommand: npm run start
+    disk:
+      name: focusflow-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: DB_PATH
+        value: /var/data/focusflow.db
+      - key: CORS_ORIGIN
+        value: https://wangfanlin174-source.github.io
